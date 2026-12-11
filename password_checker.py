@@ -1,7 +1,7 @@
 import sqlite3
 import hashlib
 
-# --- Database setup ---
+# --- Database ---
 conn = sqlite3.connect("users.db")
 cursor = conn.cursor()
 cursor.execute("""
@@ -21,7 +21,7 @@ password = input("Create a password: ")
 cursor.execute("SELECT username FROM users WHERE username = ?", (username.lower(),))
 username_taken = cursor.fetchone() is not None
 
-# --- Username checks ---
+# --- username ---
 if len(username) < 3 or len(username) > 20:
     print("Username must be between 3 and 20 characters.")
 elif not username.replace("_", "").isalnum():
@@ -29,7 +29,7 @@ elif not username.replace("_", "").isalnum():
 elif username.lower() in reserved_usernames or username_taken:
     print("This username is already taken.")
 
-# --- Password checks ---
+# --- Password ---
 elif password.lower() in common_passwords:
     print("Very dangerous! This password is too common.")
 elif username.lower() in password.lower():
@@ -62,7 +62,7 @@ else:
     for m in missing:
         print("-", m)
 
-    # --- Save account ---
+    # --- Save the account ---
     if score == 4:
         password_hash = hashlib.sha256(password.encode()).hexdigest()
         cursor.execute(
