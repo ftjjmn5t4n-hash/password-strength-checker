@@ -1,5 +1,5 @@
 # password-strength-checker
-A simple Pyhton tool that checks password strength and suggests improvements
+A simple Python tool that checks password strength and suggests improvements
 # Features
 - username rules: 3-20 characters only letters, numbers and "_", reserved names blocked 
 - checks if the username is already taken by someone else or not 
